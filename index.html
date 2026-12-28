@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✦ WoZ | Store — Roblox Rivals Joki &amp; Rank Boosting</title>
+
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP 3 + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <style>
+    /* =====================================================================
+       4 SWITCHABLE EDITORIAL THEMES (Zero neon purple/pink/blue gradients)
+    ===================================================================== */
+    :root, [data-theme="obsidian"] {
+      --bg: #0b0c0e;
+      --bg-elevated: #121418;
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #d4a373;
+      --accent-soft: rgba(212, 163, 115, 0.14);
+      --accent-text: #0b0c0e;
+      --glass-bg: rgba(17, 19, 24, 0.58);
+      --glass-bg-strong: rgba(12, 14, 18, 0.88);
+      --glass-border: rgba(244, 244, 245, 0.10);
+      --glass-specular: rgba(244, 244, 245, 0.18);
+      --spotlight: rgba(212, 163, 115, 0.14);
+      --grid-line: rgba(244, 244, 245, 0.032);
+      --orb-1: rgba(212, 163, 115, 0.11);
+      --orb-2: rgba(161, 161, 170, 0.08);
+      --orb-3: rgba(100, 92, 82, 0.12);
+      --shadow-soft: 0 24px 56px -24px rgba(0, 0, 0, 0.8);
+      --badge-bg: rgba(244, 244, 245, 0.06);
+      --status-dot: #58b878;
+      --penalty-warn: #d4a373;
+      --penalty-mute: #c9884a;
+      --penalty-kick: #c46a4a;
+      --penalty-ban: #b54747;
+    }
+
+    [data-theme="sand"] {
+      --bg: #f5f2eb;
+      --bg-elevated: #ece7dc;
+      --text-primary: #1c1917;
+      --text-secondary: #57534e;
+      --text-muted: #78716c;
+      --accent: #9a5b32;
+      --accent-soft: rgba(154, 91, 50, 0.11);
+      --accent-text: #faf7f2;
+      --glass-bg: rgba(255, 252, 246, 0.65);
+      --glass-bg-strong: rgba(247, 243, 235, 0.92);
+      --glass-border: rgba(28, 25, 23, 0.11);
+      --glass-specular: rgba(255, 255, 255, 0.92);
+      --spotlight: rgba(154, 91, 50, 0.11);
+      --grid-line: rgba(28, 25, 23, 0.04);
+      --orb-1: rgba(154, 91, 50, 0.12);
+      --orb-2: rgba(168, 146, 118, 0.18);
+      --orb-3: rgba(214, 199, 178, 0.28);
+      --shadow-soft: 0 22px 48px -22px rgba(28, 25, 23, 0.16);
+      --badge-bg: rgba(28, 25, 23, 0.055);
+      --status-dot: #2e854d;
+      --penalty-warn: #9a6b32;
+      --penalty-mute: #a65c2e;
+      --penalty-kick: #a8422c;
+      --penalty-ban: #8c2626;
+    }
+
+    [data-theme="forest"] {
+      --bg: #0a120f;
+      --bg-elevated: #101b16;
+      --text-primary: #edf3ef;
+      --text-secondary: #9bb0a3;
+      --text-muted: #687c70;
+      --accent: #6ca682;
+      --accent-soft: rgba(108, 166, 130, 0.14);
+      --accent-text: #0a120f;
+      --glass-bg: rgba(16, 27, 22, 0.60);
+      --glass-bg-strong: rgba(10, 18, 15, 0.88);
+      --glass-border: rgba(108, 166, 130, 0.16);
+      --glass-specular: rgba(237, 243, 239, 0.16);
+      --spotlight: rgba(108, 166, 130, 0.14);
+      --grid-line: rgba(237, 243, 239, 0.032);
+      --orb-1: rgba(108, 166, 130, 0.12);
+      --orb-2: rgba(74, 122, 92, 0.12);
+      --orb-3: rgba(34, 61, 46, 0.22);
+      --shadow-soft: 0 24px 56px -24px rgba(0, 0, 0, 0.8);
+      --badge-bg: rgba(108, 166, 130, 0.09);
+      --status-dot: #6ca682;
+      --penalty-warn: #c9b46d;
+      --penalty-mute: #c98f55;
+      --penalty-kick: #c46a4a;
+      --penalty-ban: #b54747;
+    }
+
+    [data-theme="slate"] {
+      --bg: #0f1318;
+      --bg-elevated: #151b22;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #6495a8;
+      --accent-soft: rgba(100, 149, 168, 0.15);
+      --accent-text: #0b0f14;
+      --glass-bg: rgba(21, 27, 34, 0.60);
+      --glass-bg-strong: rgba(15, 19, 24, 0.88);
+      --glass-border: rgba(241, 245, 249, 0.11);
+      --glass-specular: rgba(241, 245, 249, 0.18);
+      --spotlight: rgba(100, 149, 168, 0.15);
+      --grid-line: rgba(241, 245, 249, 0.032);
+      --orb-1: rgba(100, 149, 168, 0.13);
+      --orb-2: rgba(100, 116, 139, 0.10);
+      --orb-3: rgba(42, 58, 72, 0.22);
+      --shadow-soft: 0 24px 56px -24px rgba(0, 0, 0, 0.8);
+      --badge-bg: rgba(100, 149, 168, 0.09);
+      --status-dot: #58b89a;
+      --penalty-warn: #d4b06a;
+      --penalty-mute: #cc8b52;
+      --penalty-kick: #c46a4a;
+      --penalty-ban: #b54747;
+    }
+
+    /* =====================================================================
+       BASE STYLES & TYPOGRAPHY
+    ===================================================================== */
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: auto;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* =====================================================================
+       AMBIENT ARCHITECTURAL GRID + PARALLAX RADIAL ORBS
+    ===================================================================== */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .arch-grid {
+      position: absolute;
+      inset: -12%;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, black 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, black 30%, transparent 100%);
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(95px);
+      will-change: transform;
+      transition: background 0.6s ease;
+    }
+
+    .orb-1 {
+      width: 48vw;
+      height: 48vw;
+      top: -16vw;
+      left: -10vw;
+      background: radial-gradient(circle, var(--orb-1) 0%, transparent 70%);
+      animation: driftA 24s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 44vw;
+      height: 44vw;
+      top: 28vh;
+      right: -14vw;
+      background: radial-gradient(circle, var(--orb-2) 0%, transparent 70%);
+      animation: driftB 28s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 52vw;
+      height: 52vw;
+      bottom: -20vw;
+      left: 20vw;
+      background: radial-gradient(circle, var(--orb-3) 0%, transparent 70%);
+      animation: driftC 26s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftA {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(5vw, 4vh, 0) scale(1.06); }
+    }
+    @keyframes driftB {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-6vw, 7vh, 0) scale(1.09); }
+    }
+    @keyframes driftC {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(4vw, -5vh, 0) scale(0.95); }
+    }
+
+    /* =====================================================================
+       LIQUID GLASS SURFACES
+    ===================================================================== */
+    .liquid-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 0 var(--glass-specular), var(--shadow-soft);
+      transition: background-color 0.4s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .liquid-glass-strong {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(24px) saturate(155%);
+      -webkit-backdrop-filter: blur(24px) saturate(155%);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 0 var(--glass-specular), var(--shadow-soft);
+    }
+
+    #main-header.scrolled .header-shell {
+      background: var(--glass-bg-strong);
+      box-shadow: inset 0 1px 0 0 var(--glass-specular), 0 16px 36px -14px rgba(0, 0, 0, 0.35);
+    }
+
+    /* =====================================================================
+       SPOTLIGHT + 3D TILT CARDS
+    ===================================================================== */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+      --mx: 50%;
+      --my: 50%;
+      --spot-o: 0;
+    }
+
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: var(--spot-o);
+      transition: opacity 0.3s ease;
+      background: radial-gradient(360px circle at var(--mx) var(--my), var(--spotlight), transparent 65%);
+      z-index: 1;
+    }
+
+    .spotlight-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: var(--spot-o);
+      transition: opacity 0.3s ease;
+      padding: 1px;
+      background: radial-gradient(240px circle at var(--mx) var(--my), var(--glass-specular), transparent 65%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      z-index: 2;
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.2s ease-out;
+    }
+
+    .tilt-inner {
+      position: relative;
+      z-index: 3;
+      transform: translateZ(14px);
+    }
+
+    /* =====================================================================
+       MAGNETIC BUTTONS & HOVER FEEDBACK
+    ===================================================================== */
+    .magnetic-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      border: 1px solid transparent;
+      transition: filter 0.22s ease, box-shadow 0.22s ease, background-color 0.35s ease, color 0.35s ease;
+    }
+    .btn-primary:hover {
+      filter: brightness(1.07);
+      box-shadow: 0 12px 28px -10px var(--spotlight);
+    }
+
+    .btn-secondary {
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--glass-border);
+      transition: border-color 0.22s ease, background-color 0.22s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--glass-specular);
+    }
+
+    /* =====================================================================
+       DROPDOWNS
+    ===================================================================== */
+    .dropdown-panel {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px) scale(0.98);
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
+    }
+    .dropdown-wrapper.open .dropdown-panel,
+    .dropdown-wrapper:hover .dropdown-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    /* =====================================================================
+       ORDER DRAWER
+    ===================================================================== */
+    #order-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    #order-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #order-drawer {
+      transform: translateX(100%);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #order-drawer.open {
+      transform: translateX(0);
+    }
+
+    /* =====================================================================
+       FAQ ACCORDION
+    ===================================================================== */
+    .faq-answer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .faq-item.open .faq-answer {
+      grid-template-rows: 1fr;
+    }
+    .faq-answer > div {
+      overflow: hidden;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* =====================================================================
+       BACK TO TOP BUTTON & TOAST
+    ===================================================================== */
+    #back-to-top {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px) scale(0.92);
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s ease;
+    }
+    #back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    #toast {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 16px);
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Status dot pulse */
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+    .status-dot {
+      background-color: var(--status-dot);
+      animation: softPulse 2.4s ease-in-out infinite;
+    }
+
+    /* Native select options */
+    select option {
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 999px; }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Background: Architectural Grid + Drifting Parallax Orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="arch-grid" data-parallax="0.06"></div>
+    <div class="ambient-orb orb-1" data-parallax="0.14"></div>
+    <div class="ambient-orb orb-2" data-parallax="-0.15"></div>
+    <div class="ambient-orb orb-3" data-parallax="0.09"></div>
+  </div>
+
+  <!-- =====================================================================
+       1. STICKY LIQUID-GLASS HEADER
+  ===================================================================== -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 lg:px-8 pt-3 sm:pt-4">
+    <div class="header-shell liquid-glass max-w-7xl mx-auto rounded-2xl px-3.5 sm:px-5 h-16 flex items-center justify-between gap-2 sm:gap-3">
+
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none shrink-0">
+        <span class="w-8 h-8 rounded-xl border border-[var(--glass-border)] bg-[var(--accent-soft)] flex items-center justify-center transition-transform duration-300 group-hover:rotate-12">
+          <!-- Minimal geometric four-point star SVG (no rocket icons) -->
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="var(--accent)">
+            <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"/>
+          </svg>
+        </span>
+        <span class="font-display text-sm sm:text-base font-bold tracking-tight text-[var(--text-primary)] whitespace-nowrap">
+          ✦ WoZ <span class="font-normal text-[var(--text-muted)]">|</span> Store
+        </span>
+      </a>
+
+      <!-- Center Nav (Desktop) -->
+      <nav class="hidden md:flex items-center gap-1 text-sm text-[var(--text-secondary)]">
+        <div class="dropdown-wrapper relative" id="nav-dropdown">
+          <button type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl hover:text-[var(--text-primary)] hover:bg-[var(--badge-bg)] transition-colors">
+            <span>Services</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="dropdown-panel absolute left-0 top-full pt-2 w-56 z-50">
+            <div class="liquid-glass-strong rounded-2xl p-1.5 flex flex-col gap-0.5">
+              <a href="#pricelist" class="px-3.5 py-2.5 rounded-xl hover:bg-[var(--badge-bg)] transition-colors">
+                <div class="text-sm font-medium text-[var(--text-primary)]">Price List</div>
+                <div class="text-xs text-[var(--text-muted)]">Bronze s/d Nemesis</div>
+              </a>
+              <a href="#calculator" class="px-3.5 py-2.5 rounded-xl hover:bg-[var(--badge-bg)] transition-colors">
+                <div class="text-sm font-medium text-[var(--text-primary)]">Rank Calculator</div>
+                <div class="text-xs text-[var(--text-muted)]">Hitung biaya step-by-step</div>
+              </a>
+              <a href="#rules" class="px-3.5 py-2.5 rounded-xl hover:bg-[var(--badge-bg)] transition-colors">
+                <div class="text-sm font-medium text-[var(--text-primary)]">Server Rules</div>
+                <div class="text-xs text-[var(--text-muted)]">Aturan &amp; penalti</div>
+              </a>
+              <a href="#faq" class="px-3.5 py-2.5 rounded-xl hover:bg-[var(--badge-bg)] transition-colors">
+                <div class="text-sm font-medium text-[var(--text-primary)]">FAQ</div>
+                <div class="text-xs text-[var(--text-muted)]">Pertanyaan umum</div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <a href="#pricelist" class="px-3 py-2 rounded-xl hover:text-[var(--text-primary)] hover:bg-[var(--badge-bg)] transition-colors">Price List</a>
+        <a href="#calculator" class="px-3 py-2 rounded-xl hover:text-[var(--text-primary)] hover:bg-[var(--badge-bg)] transition-colors">Calculator</a>
+        <a href="#rules" class="px-3 py-2 rounded-xl hover:text-[var(--text-primary)] hover:bg-[var(--badge-bg)] transition-colors">Rules</a>
+        <a href="#faq" class="px-3 py-2 rounded-xl hover:text-[var(--text-primary)] hover:bg-[var(--badge-bg)] transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Right Controls: Currency Toggle, Theme Switcher, Order Drawer -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+
+        <!-- Currency Toggle (IDR / USD PayPal) -->
+        <div class="flex items-center p-0.5 rounded-xl border border-[var(--glass-border)] bg-[var(--badge-bg)]" role="group" aria-label="Pilih Mata Uang">
+          <button type="button" data-currency="IDR" class="curr-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono-num font-semibold transition-all bg-[var(--accent)] text-[var(--accent-text)]">
+            IDR
+          </button>
+          <button type="button" data-currency="USD" class="curr-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono-num font-semibold transition-all text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+            USD
+          </button>
+          <button type="button" data-currency="CNY" class="curr-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono-num font-semibold transition-all text-[var(--text-secondary)] hover:text-[var(--text-primary)]">CNY</button>
+        </div>
+
+        <select id="language-select" aria-label="Language" class="px-2 py-2 rounded-xl border border-[var(--glass-border)] bg-[var(--badge-bg)] text-xs text-[var(--text-primary)]">
+          <option value="id">ID</option><option value="en">EN</option><option value="zh">中文</option>
+        </select>
+
+        <!-- Theme Switcher Dropdown -->
+        <div class="dropdown-wrapper relative" id="theme-dropdown">
+          <button type="button" aria-label="Ganti Tema Warna" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-[var(--glass-border)] bg-[var(--badge-bg)] text-xs font-medium text-[var(--text-primary)] hover:border-[var(--glass-specular)] transition-colors">
+            <span id="current-theme-dot" class="w-2.5 h-2.5 rounded-full" style="background:#d4a373"></span>
+            <span id="current-theme-label" class="hidden lg:inline">Obsidian</span>
+            <svg class="w-3.5 h-3.5 text-[var(--text-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="dropdown-panel absolute right-0 top-full pt-2 w-44 z-50">
+            <div class="liquid-glass-strong rounded-2xl p-1.5 flex flex-col gap-0.5">
+              <button type="button" data-theme-btn="obsidian" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--badge-bg)] transition-colors">
+                <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#0b0c0e] border border-[#d4a373]"></span>Obsidian</span>
+                <svg class="theme-check w-3.5 h-3.5 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+              <button type="button" data-theme-btn="sand" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--badge-bg)] transition-colors">
+                <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#f5f2eb] border border-[#9a5b32]"></span>Sand</span>
+                <svg class="theme-check w-3.5 h-3.5 text-[var(--accent)] hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+              <button type="button" data-theme-btn="forest" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--badge-bg)] transition-colors">
+                <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#0a120f] border border-[#6ca682]"></span>Forest</span>
+                <svg class="theme-check w-3.5 h-3.5 text-[var(--accent)] hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+              <button type="button" data-theme-btn="slate" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--badge-bg)] transition-colors">
+                <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#0f1318] border border-[#6495a8]"></span>Slate</span>
+                <svg class="theme-check w-3.5 h-3.5 text-[var(--accent)] hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Drawer Button -->
+        <button id="open-order-btn" type="button" aria-label="Buka Order Drawer" class="flex items-center gap-2 px-3 py-2 rounded-xl border border-[var(--glass-border)] bg-[var(--badge-bg)] text-[var(--text-primary)] hover:border-[var(--glass-specular)] transition-all active:scale-95">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+            <path d="M9 12h6"/><path d="M9 16h4"/>
+          </svg>
+          <span class="hidden sm:inline text-xs font-medium">Order</span>
+          <span id="order-count" class="font-mono-num text-[11px] font-semibold min-w-[1.2rem] h-5 px-1 rounded-full bg-[var(--accent)] text-[var(--accent-text)] flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+
+    <!-- =====================================================================
+         2. HERO SECTION
+    ===================================================================== -->
+    <section class="min-h-screen flex items-center pt-28 pb-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <div class="lg:col-span-7 space-y-6" data-parallax="-0.04">
+          <div class="hero-reveal inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[var(--glass-border)] bg-[var(--badge-bg)] text-xs font-medium text-[var(--text-secondary)]">
+            <span class="w-2 h-2 rounded-full status-dot"></span>
+            <span>Roblox Rivals • Slot Joki Terbuka</span>
+          </div>
+
+          <h1 class="hero-reveal text-4xl sm:text-6xl lg:text-[4.25rem] font-bold leading-[1.06] text-[var(--text-primary)]">
+            Roblox Rivals
+            <span class="block text-[var(--accent)] mt-1">Joki &amp; Rank Boosting.</span>
+          </h1>
+
+          <p class="hero-reveal font-mono-num text-xs sm:text-sm tracking-wide text-[var(--accent)] uppercase">
+            “RESPECT THE SERVER. RESPECT THE MEMBERS. RESPECT THE VIBE.”
+          </p>
+
+          <p class="hero-reveal text-base sm:text-lg text-[var(--text-secondary)] max-w-xl leading-relaxed">
+            Push rank bersih dari Bronze hingga Nemesis bersama pilot terverifikasi. Pengerjaan 100% manual tanpa cheat/script, mendukung pembayaran <strong class="text-[var(--text-primary)] font-medium">IDR</strong> dan <strong class="text-[var(--text-primary)] font-medium">USD (PayPal)</strong>.
+          </p>
+
+          <div class="hero-reveal flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#pricelist" class="magnetic-btn btn-primary rounded-2xl px-7 py-3.5 text-sm font-semibold gap-2">
+              <span>Lihat Price List</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </a>
+            <a href="#calculator" class="magnetic-btn btn-secondary rounded-2xl px-7 py-3.5 text-sm font-medium gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/></svg>
+              <span>Hitung Harga Joki</span>
+            </a>
+          </div>
+
+          <div class="hero-reveal grid grid-cols-3 gap-6 pt-6 border-t border-[var(--glass-border)] max-w-md">
+            <div>
+              <div class="font-display text-2xl font-bold text-[var(--text-primary)]">100%</div>
+              <div class="text-xs text-[var(--text-muted)] mt-0.5">Manual Play</div>
+            </div>
+            <div>
+              <div class="font-display text-2xl font-bold text-[var(--text-primary)]">IDR / USD</div>
+              <div class="text-xs text-[var(--text-muted)] mt-0.5">Lokal &amp; PayPal</div>
+            </div>
+            <div>
+              <div class="font-display text-2xl font-bold text-[var(--text-primary)]">Nemesis</div>
+              <div class="text-xs text-[var(--text-muted)] mt-0.5">Max Tier Push</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right Visual Summary Card -->
+        <div class="lg:col-span-5" data-parallax="0.06">
+          <div class="hero-reveal spotlight-card tilt-card liquid-glass rounded-3xl p-6 sm:p-8">
+            <div class="tilt-inner space-y-5">
+              <div class="flex items-center justify-between">
+                <span class="font-mono-num text-xs uppercase tracking-widest text-[var(--text-muted)]">✦ WoZ | Store</span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[var(--accent-soft)] text-[var(--accent)] font-mono-num">RIVALS</span>
+              </div>
+
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between py-2.5 px-3.5 rounded-xl border border-[var(--glass-border)] bg-[var(--badge-bg)]">
+                  <span class="text-sm text-[var(--text-secondary)]">Bronze — Silver</span>
+                  <span class="font-mono-num text-sm font-semibold text-[var(--text-primary)]" data-hero-price="bronze">Rp 10.000</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 px-3.5 rounded-xl border border-[var(--glass-border)] bg-[var(--badge-bg)]">
+                  <span class="text-sm text-[var(--text-secondary)]">Gold — Platinum</span>
+                  <span class="font-mono-num text-sm font-semibold text-[var(--text-primary)]" data-hero-price="goldplat">Rp 15k – 20k</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 px-3.5 rounded-xl border border-[var(--glass-border)] bg-[var(--badge-bg)]">
+                  <span class="text-sm text-[var(--text-secondary)]">Diamond</span>
+                  <span class="font-mono-num text-sm font-semibold text-[var(--text-primary)]" data-hero-price="diamond">Rp 25.000</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 px-3.5 rounded-xl border border-[var(--accent)]/40 bg-[var(--accent-soft)]">
+                  <span class="text-sm font-medium text-[var(--text-primary)]">Onyx 3 &rarr; Nemesis</span>
+                  <span class="font-mono-num text-sm font-bold text-[var(--accent)]" data-hero-price="nemesis">Rp 45.000</span>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-[var(--glass-border)] flex items-center justify-between text-xs text-[var(--text-muted)]">
+                <span>Aman &amp; Anti Toxic</span>
+                <span class="font-mono-num">Per Step Rank</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. INTERACTIVE PRICE LIST (SPOTLIGHT + 3D TILT CARDS)
+    ===================================================================== -->
+    <section id="pricelist" class="py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 scroll-reveal">
+          <div>
+            <p class="font-mono-num text-xs uppercase tracking-[0.2em] text-[var(--text-muted)]">Services &amp; Price List</p>
+            <h2 class="text-3xl sm:text-5xl font-bold text-[var(--text-primary)] mt-2">
+              Daftar Harga Joki Rivals
+            </h2>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+            <span class="px-3 py-1.5 rounded-full border border-[var(--glass-border)] bg-[var(--badge-bg)] font-mono-num">
+              Active: <strong id="active-curr-label" class="text-[var(--accent)]">IDR</strong>
+            </span>
+          </div>
+        </div>
+
+        <!-- 6 Tier Cards Grid -->
+        <div id="pricelist-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Exact Example Note -->
+        <div class="mt-8 scroll-reveal liquid-glass rounded-2xl px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3 text-sm text-[var(--text-secondary)]">
+            <svg class="w-4 h-4 shrink-0 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span id="price-example-note">Contoh: dari Bronze 1 ke Bronze 2 dikenakan biaya seharga <strong>10k</strong>.</span>
+          </div>
+          <span class="font-mono-num text-[11px] uppercase tracking-wider text-[var(--text-muted)] shrink-0">Per Rank-Up Step</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="volleyball" class="py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-12 scroll-reveal">
+          <p class="font-mono-num text-xs uppercase tracking-[0.2em] text-[var(--text-muted)]">Services &amp; Price List</p>
+          <h2 class="text-3xl sm:text-5xl font-bold text-[var(--text-primary)] mt-2" data-i18n="volleyTitle">Volleyball Legends</h2>
+          <p class="text-sm text-[var(--text-secondary)] mt-3" data-i18n="volleySub">Rank boosting, VIP matches, and special promotions.</p>
+        </div>
+        <div id="volleyball-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. INTERACTIVE RANK CALCULATOR (STEP-BY-STEP)
+    ===================================================================== -->
+    <section id="calculator" class="py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto">
+        <div class="scroll-reveal spotlight-card liquid-glass rounded-[2rem] p-6 sm:p-10">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <p class="font-mono-num text-xs uppercase tracking-[0.2em] text-[var(--text-muted)]">Step-by-Step Estimator</p>
+              <h2 class="text-2xl sm:text-4xl font-bold text-[var(--text-primary)] mt-1.5">Rank Calculator</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)] max-w-xs">
+              Pilih rank awal dan target untuk menghitung total biaya joki secara otomatis sesuai tier.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="space-y-2">
+              <label for="calc-start" class="block font-mono-num text-xs uppercase tracking-wider text-[var(--text-secondary)]">Rank Awal</label>
+              <select id="calc-start" class="w-full px-4 py-3.5 rounded-xl bg-[var(--badge-bg)] border border-[var(--glass-border)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent)] transition-colors">
+                <!-- Populated by JS -->
+              </select>
+            </div>
+            <div class="space-y-2">
+              <label for="calc-target" class="block font-mono-num text-xs uppercase tracking-wider text-[var(--text-secondary)]">Rank Target</label>
+              <select id="calc-target" class="w-full px-4 py-3.5 rounded-xl bg-[var(--badge-bg)] border border-[var(--glass-border)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent)] transition-colors">
+                <!-- Populated by JS -->
+              </select>
+            </div>
+          </div>
+
+          <!-- Breakdown list -->
+          <div class="mt-6 p-4 sm:p-5 rounded-2xl border border-[var(--glass-border)] bg-[var(--badge-bg)]">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono-num text-xs uppercase tracking-wider text-[var(--text-muted)]">Rincian Step (<span id="calc-steps-count">0</span> step)</span>
+              <span id="calc-path-label" class="text-xs font-medium text-[var(--accent)]">Bronze 1 &rarr; Bronze 2</span>
+            </div>
+            <div id="calc-breakdown" class="max-h-44 overflow-y-auto space-y-1.5 pr-1 text-xs">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Result Footer -->
+          <div class="mt-7 pt-6 border-t border-[var(--glass-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div>
+              <div class="text-xs text-[var(--text-muted)]">Total Biaya Estimasi</div>
+              <div class="flex items-baseline gap-3 mt-1">
+                <span id="calc-total-primary" class="font-mono-num text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">Rp 10.000</span>
+                <span id="calc-total-secondary" class="font-mono-num text-sm text-[var(--text-muted)]">/ $1</span>
+              </div>
+            </div>
+            <button id="calc-add-btn" type="button" class="magnetic-btn btn-primary rounded-2xl px-7 py-3.5 text-sm font-semibold gap-2 shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Masukkan ke Order</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. SERVER RULES SECTION
+    ===================================================================== -->
+    <section id="rules" class="py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto">
+        <div class="scroll-reveal text-center mb-12 space-y-3">
+          <div class="font-mono-num text-xs uppercase tracking-[0.22em] text-[var(--accent)]">✦ WoZ | Store</div>
+          <h2 class="text-3xl sm:text-5xl font-bold text-[var(--text-primary)]">Server Rules</h2>
+          <p class="font-mono-num text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl mx-auto">
+            “RESPECT THE SERVER. RESPECT THE MEMBERS. RESPECT THE VIBE.”
+          </p>
+        </div>
+
+        <!-- 3 Rule Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div class="scroll-reveal spotlight-card liquid-glass rounded-3xl p-7 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-num text-xs text-[var(--accent)] font-semibold">01</span>
+              <svg class="w-5 h-5 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-[var(--text-primary)]">Respect everyone.</h3>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              No toxicity, hate speech, racism / harassment. Keep conversation friendly &amp; mature.
+            </p>
+          </div>
+
+          <div class="scroll-reveal spotlight-card liquid-glass rounded-3xl p-7 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-num text-xs text-[var(--accent)] font-semibold">02</span>
+              <svg class="w-5 h-5 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-[var(--text-primary)]">No spam.</h3>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              No spam nor flooding, excessive emojis, or repeated messages. Avoid unnecessary mentions and capslock abuse.
+            </p>
+          </div>
+
+          <div class="scroll-reveal spotlight-card liquid-glass rounded-3xl p-7 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-num text-xs text-[var(--accent)] font-semibold">03</span>
+              <svg class="w-5 h-5 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-[var(--text-primary)]">Keep it clean.</h3>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              No NSFW / 18+ content. No inappropriate username or profile picture.
+            </p>
+          </div>
+        </div>
+
+        <!-- Penalties Progression Bar -->
+        <div class="scroll-reveal liquid-glass rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+            <h3 class="font-display text-lg font-semibold text-[var(--text-primary)]">Penalties Progression</h3>
+            <span class="text-xs text-[var(--text-muted)]">Berlaku bagi setiap pelanggaran aturan server</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-7 gap-3 items-center">
+            <div class="sm:col-span-1 lg:col-span-1 flex flex-col items-center text-center p-3.5 rounded-2xl border border-[var(--glass-border)] bg-[var(--badge-bg)]">
+              <span class="w-2.5 h-2.5 rounded-full mb-2" style="background: var(--penalty-warn)"></span>
+              <span class="text-xs font-semibold text-[var(--text-primary)]">Warning</span>
+            </div>
+            <div class="hidden sm:flex justify-center text-[var(--text-muted)] font-mono-num text-sm">➜</div>
+
+            <div class="sm:col-span-1 lg:col-span-1 flex flex-col items-center text-center p-3.5 rounded-2xl border border-[var(--glass-border)] bg-[var(--badge-bg)]">
+              <span class="w-2.5 h-2.5 rounded-full mb-2" style="background: var(--penalty-mute)"></span>
+              <span class="text-xs font-semibold text-[var(--text-primary)]">Mute</span>
+            </div>
+            <div class="hidden sm:flex justify-center text-[var(--text-muted)] font-mono-num text-sm">➜</div>
+
+            <div class="sm:col-span-1 lg:col-span-1 flex flex-col items-center text-center p-3.5 rounded-2xl border border-[var(--glass-border)] bg-[var(--badge-bg)]">
+              <span class="w-2.5 h-2.5 rounded-full mb-2" style="background: var(--penalty-kick)"></span>
+              <span class="text-xs font-semibold text-[var(--text-primary)]">Kick</span>
+            </div>
+            <div class="hidden sm:flex justify-center text-[var(--text-muted)] font-mono-num text-sm">➜</div>
+
+            <div class="sm:col-span-1 lg:col-span-1 flex flex-col items-center text-center p-3.5 rounded-2xl border border-[var(--glass-border)] bg-[var(--badge-bg)]">
+              <span class="w-2.5 h-2.5 rounded-full mb-2" style="background: var(--penalty-ban)"></span>
+              <span class="text-xs font-semibold text-[var(--text-primary)]">Permanently Ban</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. FAQ ACCORDION
+    ===================================================================== -->
+    <section id="faq" class="py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-12 scroll-reveal">
+          <p class="font-mono-num text-xs uppercase tracking-[0.2em] text-[var(--text-muted)]">FAQ</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-[var(--text-primary)] mt-2">Pertanyaan Umum</h2>
+        </div>
+
+        <div class="space-y-3" id="faq-list">
+          <div class="faq-item scroll-reveal liquid-glass rounded-2xl overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4">
+              <span class="font-medium text-sm sm:text-base text-[var(--text-primary)]">Apakah akun Roblox saya aman?</span>
+              <svg class="faq-chevron w-4 h-4 text-[var(--text-muted)] shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="px-6 pb-5 text-sm text-[var(--text-secondary)] leading-relaxed">
+                Ya, 100% aman. Semua pengerjaan joki Roblox Rivals dilakukan secara manual tanpa exploit, script, atau program ilegal. Data akun hanya digunakan selama proses pengerjaan.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item scroll-reveal liquid-glass rounded-2xl overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4">
+              <span class="font-medium text-sm sm:text-base text-[var(--text-primary)]">Berapa lama waktu pengerjaannya?</span>
+              <svg class="faq-chevron w-4 h-4 text-[var(--text-muted)] shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="px-6 pb-5 text-sm text-[var(--text-secondary)] leading-relaxed">
+                Waktu pengerjaan bergantung pada jumlah step rank dan antrean aktif. Untuk 1–2 rank-up di tier Bronze–Diamond biasanya selesai di hari yang sama, sedangkan Onyx hingga Nemesis menyesuaikan kondisi match.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item scroll-reveal liquid-glass rounded-2xl overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4">
+              <span class="font-medium text-sm sm:text-base text-[var(--text-primary)]">Sistem pembayaran IDR &amp; PayPal bagaimana?</span>
+              <svg class="faq-chevron w-4 h-4 text-[var(--text-muted)] shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="px-6 pb-5 text-sm text-[var(--text-secondary)] leading-relaxed">
+                Untuk pembayaran lokal tersedia <strong>QRIS, DANA, dan SeaBank</strong> dalam mata uang IDR. Untuk pembeli internasional tersedia <strong>PayPal</strong> dengan harga USD sesuai toggle di bagian atas halaman.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item scroll-reveal liquid-glass rounded-2xl overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4">
+              <span class="font-medium text-sm sm:text-base text-[var(--text-primary)]">Bisa request jam main atau joki bareng?</span>
+              <svg class="faq-chevron w-4 h-4 text-[var(--text-muted)] shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="px-6 pb-5 text-sm text-[var(--text-secondary)] leading-relaxed">
+                Tentu. Silakan tulis preferensi jam main Anda di kolom <strong>Catatan Tambahan</strong> pada Order Drawer sebelum mengirim format order ke admin.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-[var(--glass-border)] py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
+      <div class="font-display font-bold text-sm text-[var(--text-primary)]">✦ WoZ | Store</div>
+      <div class="font-mono-num text-[11px] uppercase tracking-wider">Respect the server. Respect the members. Respect the vibe.</div>
+      <div>&copy; 2026 WoZ | Store</div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       6. SLIDE-OVER ORDER DRAWER
+  ===================================================================== -->
+  <div id="order-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60]"></div>
+  <aside id="order-drawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md z-[70] p-3 sm:p-4">
+    <div class="liquid-glass-strong rounded-3xl h-full flex flex-col overflow-hidden">
+      <div class="px-6 py-5 border-b border-[var(--glass-border)] flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-[var(--text-primary)]">Order Drawer</h3>
+          <p id="order-subtitle" class="text-xs text-[var(--text-muted)] mt-0.5">0 item dipilih</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="clear-order-btn" type="button" class="text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] px-2 py-1 rounded-lg transition-colors">Clear</button>
+          <button id="close-order-btn" type="button" aria-label="Tutup Order Drawer" class="w-9 h-9 rounded-xl border border-[var(--glass-border)] bg-[var(--badge-bg)] flex items-center justify-center text-[var(--text-primary)] hover:border-[var(--glass-specular)] transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Items + Form -->
+      <div class="flex-1 overflow-y-auto p-6 space-y-5">
+        <div id="order-items" class="space-y-2.5">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="pt-4 border-t border-[var(--glass-border)] space-y-3.5">
+          <div>
+            <label for="ord-username" class="block font-mono-num text-[11px] uppercase tracking-wider text-[var(--text-muted)] mb-1.5">Username Roblox</label>
+            <input id="ord-username" type="text" placeholder="Contoh: WoZ_Player" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--badge-bg)] border border-[var(--glass-border)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)]" />
+          </div>
+
+          <div>
+            <label for="ord-payment" class="block font-mono-num text-[11px] uppercase tracking-wider text-[var(--text-muted)] mb-1.5">Metode Pembayaran</label>
+            <select id="ord-payment" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--badge-bg)] border border-[var(--glass-border)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent)]">
+              <option value="QRIS">QRIS</option>
+              <option value="DANA">DANA</option>
+              <option value="SeaBank">SeaBank</option>
+              <option value="PayPal">PayPal (USD)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="ord-note" class="block font-mono-num text-[11px] uppercase tracking-wider text-[var(--text-muted)] mb-1.5">Catatan Tambahan</label>
+            <textarea id="ord-note" rows="2" placeholder="Opsional: request jam main, catatan akun..." class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--badge-bg)] border border-[var(--glass-border)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] resize-none"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="p-6 border-t border-[var(--glass-border)] space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-sm text-[var(--text-secondary)]">Total Estimasi</span>
+          <span id="order-total" class="font-mono-num text-xl font-bold text-[var(--text-primary)]">Rp 0</span>
+        </div>
+
+        <button id="copy-order-btn" type="button" class="magnetic-btn btn-primary w-full rounded-2xl py-3.5 text-sm font-semibold gap-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Salin Format Order</span>
+        </button>
+
+        <button id="send-order-btn" type="button" class="magnetic-btn btn-secondary w-full rounded-2xl py-3 text-xs font-semibold gap-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Order via Discord / WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 z-[90] px-5 py-2.5 rounded-full liquid-glass-strong text-xs font-medium text-[var(--text-primary)] border border-[var(--accent)]/40">
+    Format order berhasil disalin!
+  </div>
+
+  <!-- =====================================================================
+       8. BACK TO TOP BUTTON WITH CIRCULAR SCROLL PROGRESS
+  ===================================================================== -->
+  <button id="back-to-top" type="button" aria-label="Kembali ke atas" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full liquid-glass-strong flex items-center justify-center text-[var(--text-primary)] hover:scale-105 active:scale-95 transition-transform">
+    <svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="21" fill="none" stroke="var(--glass-border)" stroke-width="2" />
+      <circle id="progress-circle" cx="24" cy="24" r="21" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-dasharray="131.95" stroke-dashoffset="131.95" />
+    </svg>
+    <svg class="w-4 h-4 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  
+  
+  <script>
+    /* =====================================================================
+       EXACT PRICING DATA (IDR & USD / PayPal)
+    ===================================================================== */
+    const PRICE_TIERS = [
+      { id: "bronze-silver", name: "Bronze, Silver", desc: "Rank push per step di tier Bronze 1–3 & Silver 1–3.", idr: 10000, usd: 1, tag: "Starter Tier" },
+      { id: "gold", name: "Gold", desc: "Rank push per step di tier Gold 1–3 menuju Platinum.", idr: 15000, usd: 1.5, tag: "Popular" },
+      { id: "platinum", name: "Platinum", desc: "Rank push per step di tier Platinum 1–3 menuju Diamond.", idr: 20000, usd: 2, tag: "Mid Tier" },
+      { id: "diamond", name: "Diamond", desc: "Rank push per step di tier Diamond 1–3 menuju Onyx.", idr: 25000, usd: 3, tag: "High Tier" },
+      { id: "onyx-1-2", name: "Onyx 1, 2", desc: "Rank push kompetitif dari Onyx 1–2 menuju Onyx 3.", idr: 33000, usd: 5, tag: "Elite" },
+      { id: "onyx-3-nemesis", name: "Onyx 3 ke Nemesis", desc: "Push akhir menuju rank tertinggi Nemesis.", idr: 45000, usd: 7, tag: "Peak Tier" }
+    ];
+
+    /* Ordered ranks for the step-by-step calculator */
+    const RANKS = [
+      { label: "Bronze 1", idr: 10000, usd: 1 },
+      { label: "Bronze 2", idr: 10000, usd: 1 },
+      { label: "Bronze 3", idr: 10000, usd: 1 },
+      { label: "Silver 1", idr: 10000, usd: 1 },
+      { label: "Silver 2", idr: 10000, usd: 1 },
+      { label: "Silver 3", idr: 10000, usd: 1 },
+      { label: "Gold 1", idr: 15000, usd: 1.5 },
+      { label: "Gold 2", idr: 15000, usd: 1.5 },
+      { label: "Gold 3", idr: 15000, usd: 1.5 },
+      { label: "Platinum 1", idr: 20000, usd: 2 },
+      { label: "Platinum 2", idr: 20000, usd: 2 },
+      { label: "Platinum 3", idr: 20000, usd: 2 },
+      { label: "Diamond 1", idr: 25000, usd: 3 },
+      { label: "Diamond 2", idr: 25000, usd: 3 },
+      { label: "Diamond 3", idr: 25000, usd: 3 },
+      { label: "Onyx 1", idr: 33000, usd: 5 },
+      { label: "Onyx 2", idr: 33000, usd: 5 },
+      { label: "Onyx 3", idr: 45000, usd: 7 },
+      { label: "Nemesis", idr: 0, usd: 0 }
+    ];
+
+    let currency = "IDR";
+    let orders = [];
+    let currentLanguage = "id";
+    const LANGUAGE_TEXT = {
+      id:{volleyTitle:"Volleyball Legends",volleySub:"Joki rank, mabar VIP, dan promo spesial.",add:"Tambah ke Order"},
+      en:{volleyTitle:"Volleyball Legends",volleySub:"Rank boosting, VIP matches, and special promotions.",add:"Add to Order"},
+      zh:{volleyTitle:"排球传奇",volleySub:"段位代练、VIP 组队比赛及特别优惠。",add:"加入订单"}
+    };
+    function langText(key){return (LANGUAGE_TEXT[currentLanguage]||LANGUAGE_TEXT.id)[key]||key;}
+    // Language selection is handled by the local WoZ translation system below.
+
+
+
+    const fmtIDR = (n) => "Rp " + Math.round(n).toLocaleString("id-ID");
+    const fmtUSD = (n) => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
+    const USD_TO_CNY = 7.25;
+    const fmtCNY = (usd) => "¥" + (usd * USD_TO_CNY).toFixed(2);
+    const fmtMoney = (idr, usd) => currency === "IDR" ? fmtIDR(idr) : currency === "CNY" ? fmtCNY(usd) : fmtUSD(usd);
+
+    /* =====================================================================
+       TOAST HELPER
+    ===================================================================== */
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    /* =====================================================================
+       RENDER PRICE LIST
+    ===================================================================== */
+    const pricelistGrid = document.getElementById("pricelist-grid");
+
+    function renderPriceList() {
+      pricelistGrid.innerHTML = PRICE_TIERS.map(t => `
+        <article class="spotlight-card tilt-card liquid-glass rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div class="tilt-inner space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-mono-num font-medium border border-[var(--glass-border)] bg-[var(--badge-bg)] text-[var(--text-secondary)]">
+                ${t.tag}
+              </span>
+              <svg class="w-4 h-4 text-[var(--accent)]" viewBox="0 0 24 24" fill="var(--accent)">
+                <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-[var(--text-primary)]">${t.name}</h3>
+              <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-2 leading-relaxed">${t.desc}</p>
+            </div>
+          </div>
+
+          <div class="tilt-inner pt-6 mt-6 border-t border-[var(--glass-border)] flex items-end justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-mono-num text-[var(--text-muted)] uppercase">${currency === "IDR" ? "IDR / Step" : "USD / PayPal"}</div>
+              <div class="font-mono-num text-2xl font-bold text-[var(--text-primary)] mt-0.5">${fmtMoney(t.idr, t.usd)}</div>
+            </div>
+            <button type="button" data-add-tier="${t.id}" class="magnetic-btn btn-primary rounded-xl px-4 py-2.5 text-xs font-semibold gap-1.5 shrink-0">
+              <span>Tambah ke Order</span>
+            </button>
+          </div>
+        </article>
+      `).join("");
+
+      document.querySelectorAll("[data-add-tier]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const tier = PRICE_TIERS.find(x => x.id === btn.dataset.addTier);
+          if (tier) {
+            addOrder({ id: tier.id, title: `Tier ${tier.name}`, idr: tier.idr, usd: tier.usd, qty: 1 }, btn);
+          }
+        });
+      });
+
+      bindInteractions();
+    }
+
+    const VOLLEY_PRICES = [
+      {id:"v-bs", title:"Bronze / Silver — Rank Up", idr:10000, usd:0.63, detail:"Each rank-up step (e.g. B1 → B2)."},
+      {id:"v-gold", title:"Gold — Rank Up", idr:20000, usd:1, detail:"Each rank-up step (e.g. G1 → G2)."},
+      {id:"v-d1", title:"Diamond 1 → Diamond 2", idr:28000, usd:1.5, detail:"Rank-up service."},
+      {id:"v-d2", title:"Diamond 2 → Diamond 3", idr:32000, usd:2, detail:"Rank-up service."},
+      {id:"v-d3", title:"Diamond 3 → PRO", idr:35000, usd:3, detail:"Rank-up service."},
+      {id:"v-pro", title:"Diamond 1 → PRO", idr:90000, usd:7, detail:"Special rank push."},
+      {id:"v-legend", title:"PRO → Legend", idr:0, usd:0, detail:"DM for a quote if serious.", quote:true},
+      {id:"v-vip", title:"Mabar VIP — Per Live", idr:6000, usd:0.8, detail:"Per match."},
+      {id:"v-fast", title:"Fast Track", idr:8000, usd:1, detail:"Fast-track service."},
+      {id:"v-promo1", title:"Unrank → Diamond 1", idr:75000, usd:5, detail:"Special promotion."},
+      {id:"v-promo2", title:"Silver → Diamond 1", idr:65000, usd:4, detail:"Special promotion."},
+      {id:"v-promo3", title:"Unrank → PRO", idr:110000, usd:10, detail:"Special promotion."}
+    ];
+    function renderVolleyball() {
+      const grid = document.getElementById("volleyball-grid");
+      grid.innerHTML = VOLLEY_PRICES.map(v => `
+        <article class="spotlight-card tilt-card liquid-glass rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div class="tilt-inner space-y-4"><div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono-num font-medium border border-[var(--glass-border)] bg-[var(--badge-bg)] text-[var(--text-secondary)]">VOLLEYBALL LEGENDS</span>
+            <span class="text-[var(--accent)]">✦</span></div>
+            <div><h3 class="text-xl font-bold text-[var(--text-primary)]">${v.title}</h3>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-2">${v.detail}</p></div></div>
+          <div class="tilt-inner pt-6 mt-6 border-t border-[var(--glass-border)] flex items-end justify-between gap-3">
+            <div><div class="text-[11px] font-mono-num text-[var(--text-muted)] uppercase">${v.quote ? "QUOTE" : currency}</div>
+            <div class="font-mono-num text-2xl font-bold text-[var(--text-primary)] mt-0.5">${v.quote ? "DM Us" : fmtMoney(v.idr,v.usd)}</div></div>
+            <button type="button" data-add-volley="${v.id}" class="magnetic-btn btn-primary rounded-xl px-4 py-2.5 text-xs font-semibold">${langText("add")}</button>
+          </div></article>`).join("");
+      grid.querySelectorAll("[data-add-volley]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const v = VOLLEY_PRICES.find(x => x.id === btn.dataset.addVolley);
+          addOrder({id:v.id,title:"Volleyball Legends: "+v.title,idr:v.idr,usd:v.usd,qty:1},btn);
+        });
+      });
+      bindInteractions();
+    }
+
+    /* =====================================================================
+       RANK CALCULATOR (STEP-BY-STEP)
+    ===================================================================== */
+    const calcStart = document.getElementById("calc-start");
+    const calcTarget = document.getElementById("calc-target");
+
+    function initCalculator() {
+      calcStart.innerHTML = RANKS.slice(0, RANKS.length - 1).map((r, i) => `<option value="${i}">${r.label}</option>`).join("");
+      calcTarget.innerHTML = RANKS.slice(1).map((r, i) => `<option value="${i + 1}">${r.label}</option>`).join("");
+      calcStart.value = "0";
+      calcTarget.value = "1";
+      updateCalculator();
+    }
+
+    function updateCalculator() {
+      let s = parseInt(calcStart.value, 10);
+      let t = parseInt(calcTarget.value, 10);
+      if (t <= s) {
+        t = s + 1;
+        calcTarget.value = String(t);
+      }
+
+      let totalIDR = 0;
+      let totalUSD = 0;
+      const steps = [];
+      for (let i = s; i < t; i++) {
+        totalIDR += RANKS[i].idr;
+        totalUSD += RANKS[i].usd;
+        steps.push({ from: RANKS[i].label, to: RANKS[i + 1].label, idr: RANKS[i].idr, usd: RANKS[i].usd });
+      }
+
+      document.getElementById("calc-steps-count").textContent = steps.length;
+      document.getElementById("calc-path-label").textContent = `${RANKS[s].label} → ${RANKS[t].label}`;
+      document.getElementById("calc-breakdown").innerHTML = steps.map(st => `
+        <div class="flex items-center justify-between py-1.5 px-2.5 rounded-lg bg-[var(--bg)]/40 border border-[var(--glass-border)]/60">
+          <span class="text-[var(--text-secondary)]">${st.from} <span class="text-[var(--text-muted)]">&rarr;</span> ${st.to}</span>
+          <span class="font-mono-num font-medium text-[var(--text-primary)]">${fmtMoney(st.idr, st.usd)}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("calc-total-primary").textContent = currency === "IDR" ? fmtIDR(totalIDR) : currency === "CNY" ? fmtCNY(totalUSD) : fmtUSD(totalUSD);
+      document.getElementById("calc-total-secondary").textContent = currency === "IDR" ? `/ ${fmtUSD(totalUSD)} PayPal` : currency === "CNY" ? `/ ${fmtIDR(totalIDR)} · USD ${fmtUSD(totalUSD)}` : `/ ${fmtIDR(totalIDR)}`;
+    }
+
+    calcStart.addEventListener("change", updateCalculator);
+    calcTarget.addEventListener("change", updateCalculator);
+
+    document.getElementById("calc-add-btn").addEventListener("click", function() {
+      const s = parseInt(calcStart.value, 10);
+      const t = parseInt(calcTarget.value, 10);
+      let totalIDR = 0, totalUSD = 0;
+      for (let i = s; i < t; i++) {
+        totalIDR += RANKS[i].idr;
+        totalUSD += RANKS[i].usd;
+      }
+      addOrder({
+        id: `calc-${s}-${t}`,
+        title: `Rank Boost: ${RANKS[s].label} → ${RANKS[t].label} (${t - s} step)`,
+        idr: totalIDR,
+        usd: totalUSD,
+        qty: 1
+      }, this);
+    });
+
+    /* =====================================================================
+       CURRENCY SWITCHER
+    ===================================================================== */
+    function setCurrency(curr) {
+      currency = curr;
+      document.querySelectorAll(".curr-btn").forEach(btn => {
+        const active = btn.dataset.currency === curr;
+        btn.style.backgroundColor = active ? "var(--accent)" : "transparent";
+        btn.style.color = active ? "var(--accent-text)" : "var(--text-secondary)";
+      });
+      document.getElementById("active-curr-label").textContent = curr === "IDR" ? "IDR" : curr === "USD" ? "USD / PayPal" : "CNY (USD × 7.25)";
+      document.getElementById("price-example-note").innerHTML = currentLanguage === "zh"
+        ? `例如：Bronze 1 升至 Bronze 2 的费用为 <strong>${curr === "IDR" ? "10k" : curr === "CNY" ? fmtCNY(1) : "$1"}</strong>。`
+        : currentLanguage === "en"
+          ? `Example: Bronze 1 to Bronze 2 costs <strong>${curr === "IDR" ? "Rp 10,000" : curr === "CNY" ? fmtCNY(1) : "$1"}</strong>.`
+          : `Contoh: dari Bronze 1 ke Bronze 2 dikenakan biaya seharga <strong>${curr === "IDR" ? "10k" : curr === "CNY" ? fmtCNY(1) : "$1"}</strong>.`;
+
+      document.querySelector('[data-hero-price="bronze"]').textContent = curr === "IDR" ? "Rp 10.000" : curr === "CNY" ? fmtCNY(1) : "$1";
+      document.querySelector('[data-hero-price="goldplat"]').textContent = curr === "IDR" ? "Rp 15k – 20k" : curr === "CNY" ? `${fmtCNY(1.5)} – ${fmtCNY(2)}` : "$1.50 – $2";
+      document.querySelector('[data-hero-price="diamond"]').textContent = curr === "IDR" ? "Rp 25.000" : curr === "CNY" ? fmtCNY(3) : "$3";
+      document.querySelector('[data-hero-price="nemesis"]').textContent = curr === "IDR" ? "Rp 45.000" : curr === "CNY" ? fmtCNY(7) : "$7";
+
+      renderPriceList();
+      renderVolleyball();
+      if (calcStart && calcStart.options.length) updateCalculator();
+      updateOrderUI();
+    }
+
+    document.querySelectorAll(".curr-btn").forEach(btn => {
+      btn.addEventListener("click", () => setCurrency(btn.dataset.currency));
+    });
+
+    /* =====================================================================
+       ORDER DRAWER LOGIC
+    ===================================================================== */
+    function addOrder(item, btnEl) {
+      const existing = orders.find(o => o.id === item.id);
+      if (existing) existing.qty += 1;
+      else orders.push(item);
+      updateOrderUI();
+      showToast(currentLanguage === "zh" ? `已将 ${item.title} 加入订单` : currentLanguage === "en" ? `${item.title} added to the order` : `${item.title} ditambahkan ke order`);
+
+      if (typeof gsap !== "undefined") {
+        gsap.fromTo("#order-count", { scale: 1.45 }, { scale: 1, duration: 0.35, ease: "back.out(2)" });
+      }
+      if (btnEl) {
+        const orig = btnEl.innerHTML;
+        btnEl.innerHTML = `<span>${currentLanguage === "zh" ? "已添加 ✓" : currentLanguage === "en" ? "Added ✓" : "Ditambahkan ✓"}</span>`;
+        setTimeout(() => { btnEl.innerHTML = orig; }, 950);
+      }
+    }
+
+    window.removeOrderItem = function(idx) {
+      orders.splice(idx, 1);
+      updateOrderUI();
+    };
+
+    function updateOrderUI() {
+      const count = orders.reduce((s, o) => s + o.qty, 0);
+      const totalIDR = orders.reduce((s, o) => s + o.idr * o.qty, 0);
+      const totalUSD = orders.reduce((s, o) => s + o.usd * o.qty, 0);
+
+      document.getElementById("order-count").textContent = count;
+      document.getElementById("order-subtitle").textContent = `${count} item dipilih`;
+      document.getElementById("order-total").textContent = fmtMoney(totalIDR, totalUSD);
+
+      const box = document.getElementById("order-items");
+      if (orders.length === 0) {
+        box.innerHTML = `<div class="py-10 text-center text-xs text-[var(--text-muted)] border border-dashed border-[var(--glass-border)] rounded-2xl">Belum ada paket boosting dipilih.</div>`;
+      } else {
+        box.innerHTML = orders.map((o, idx) => `
+          <div class="p-3.5 rounded-2xl border border-[var(--glass-border)] bg-[var(--badge-bg)] flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-sm font-medium text-[var(--text-primary)] leading-snug">${o.title} ${o.qty > 1 ? `<span class="text-[var(--accent)] font-mono-num">x${o.qty}</span>` : ""}</div>
+              <div class="font-mono-num text-xs text-[var(--accent)] mt-1">${fmtMoney(o.idr * o.qty, o.usd * o.qty)}</div>
+            </div>
+            <button type="button" onclick="removeOrderItem(${idx})" class="text-[var(--text-muted)] hover:text-[var(--text-primary)] p-1" aria-label="Hapus item">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        `).join("");
+      }
+    }
+
+    function buildOrderMessage() {
+      const user = document.getElementById("ord-username").value.trim() || "-";
+      const pay = document.getElementById("ord-payment").value;
+      const note = document.getElementById("ord-note").value.trim() || "-";
+      const totalIDR = orders.reduce((s, o) => s + o.idr * o.qty, 0);
+      const totalUSD = orders.reduce((s, o) => s + o.usd * o.qty, 0);
+      const list = orders.map(o => `- ${o.title} x${o.qty} (${fmtMoney(o.idr * o.qty, o.usd * o.qty)})`).join("\n");
+      if (currentLanguage === "zh") return `✦ WoZ | Store — Roblox Rivals 订单格式\n\nRoblox 用户名：${user}\n付款方式：${pay}（${currency}）\n订单：\n${list}\n\n总计：${fmtMoney(totalIDR, totalUSD)}\n备注：${note}`;
+      if (currentLanguage === "en") return `✦ WoZ | Store — Roblox Rivals Order Form\n\nRoblox Username: ${user}\nPayment: ${pay} (${currency})\nOrder:\n${list}\n\nTotal: ${fmtMoney(totalIDR, totalUSD)}\nNotes: ${note}`;
+      return `✦ WoZ | Store — Format Order Rivals Roblox\n\nUsername Roblox: ${user}\nPembayaran: ${pay} (${currency})\nOrder:\n${list}\n\nTotal: ${fmtMoney(totalIDR, totalUSD)}\nCatatan: ${note}`;
+    }
+
+    document.getElementById("copy-order-btn").addEventListener("click", () => {
+      if (orders.length === 0) {
+        showToast("Tambahkan paket terlebih dahulu.");
+        return;
+      }
+      const msg = buildOrderMessage();
+      const ta = document.createElement("textarea");
+      ta.value = msg;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Format order berhasil disalin!");
+      } catch (e) {
+        showToast("Gagal menyalin teks.");
+      }
+      document.body.removeChild(ta);
+    });
+
+    document.getElementById("send-order-btn").addEventListener("click", () => {
+      window.open("https://discord.gg/j92m4Jyvgp", "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("clear-order-btn").addEventListener("click", () => {
+      orders = [];
+      updateOrderUI();
+    });
+
+    const orderDrawer = document.getElementById("order-drawer");
+    const orderBackdrop = document.getElementById("order-backdrop");
+    const openDrawer = () => { orderDrawer.classList.add("open"); orderBackdrop.classList.add("open"); if (lenis) lenis.stop(); };
+    const closeDrawer = () => { orderDrawer.classList.remove("open"); orderBackdrop.classList.remove("open"); if (lenis) lenis.start(); };
+    document.getElementById("open-order-btn").addEventListener("click", openDrawer);
+    document.getElementById("close-order-btn").addEventListener("click", closeDrawer);
+    orderBackdrop.addEventListener("click", closeDrawer);
+
+    /* =====================================================================
+       THEME SWITCHER
+    ===================================================================== */
+    const THEMES = {
+      obsidian: { label: "Obsidian", dot: "#d4a373" },
+      sand: { label: "Sand", dot: "#9a5b32" },
+      forest: { label: "Forest", dot: "#6ca682" },
+      slate: { label: "Slate", dot: "#6495a8" }
+    };
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      document.getElementById("current-theme-label").textContent = THEMES[t].label;
+      document.getElementById("current-theme-dot").style.background = THEMES[t].dot;
+      document.querySelectorAll("[data-theme-btn]").forEach(b => {
+        b.querySelector(".theme-check").classList.toggle("hidden", b.dataset.themeBtn !== t);
+      });
+      localStorage.setItem("woz-rivals-theme", t);
+    }
+
+    document.querySelectorAll("[data-theme-btn]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        applyTheme(btn.dataset.themeBtn);
+        document.getElementById("theme-dropdown")?.classList.remove("open");
+      });
+    });
+
+    const savedTheme = localStorage.getItem("woz-rivals-theme");
+    if (savedTheme && THEMES[savedTheme]) applyTheme(savedTheme);
+
+    /* =====================================================================
+       FAQ ACCORDION
+    ===================================================================== */
+    document.querySelectorAll(".faq-trigger").forEach(btn => {
+      btn.addEventListener("click", () => {
+        btn.closest(".faq-item").classList.toggle("open");
+      });
+    });
+
+    /* =====================================================================
+       SPOTLIGHT, 3D TILT & MAGNETIC BUTTONS
+    ===================================================================== */
+    function bindInteractions() {
+      document.querySelectorAll(".spotlight-card").forEach(card => {
+        if (card.dataset.sb) return;
+        card.dataset.sb = "1";
+        card.addEventListener("mousemove", e => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          card.style.setProperty("--my", `${e.clientY - r.top}px`);
+          card.style.setProperty("--spot-o", "1");
+        });
+        card.addEventListener("mouseleave", () => card.style.setProperty("--spot-o", "0"));
+      });
+
+      if (window.matchMedia("(pointer: fine)").matches) {
+        document.querySelectorAll(".tilt-card").forEach(card => {
+          if (card.dataset.tb) return;
+          card.dataset.tb = "1";
+          card.addEventListener("mousemove", e => {
+            const r = card.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            card.style.transform = `perspective(900px) rotateX(${(-y * 5.5).toFixed(2)}deg) rotateY(${(x * 5.5).toFixed(2)}deg)`;
+          });
+          card.addEventListener("mouseleave", () => {
+            card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+          });
+        });
+
+        if (typeof gsap !== "undefined") {
+          document.querySelectorAll(".magnetic-btn").forEach(btn => {
+            if (btn.dataset.mb) return;
+            btn.dataset.mb = "1";
+            btn.addEventListener("mousemove", e => {
+              const r = btn.getBoundingClientRect();
+              gsap.to(btn, {
+                x: (e.clientX - (r.left + r.width / 2)) * 0.22,
+                y: (e.clientY - (r.top + r.height / 2)) * 0.22,
+                duration: 0.25,
+                ease: "power2.out"
+              });
+            });
+            btn.addEventListener("mouseleave", () => {
+              gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: "elastic.out(1, 0.45)" });
+            });
+          });
+        }
+      }
+    }
+
+    /* =====================================================================
+       LENIS + GSAP SCROLLTRIGGER + BACK TO TOP
+    ===================================================================== */
+    let lenis = null;
+    try {
+      if (typeof Lenis !== "undefined") {
+        lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+      }
+    } catch (e) {}
+
+    const header = document.getElementById("main-header");
+    const backBtn = document.getElementById("back-to-top");
+    const circle = document.getElementById("progress-circle");
+    const circ = 2 * Math.PI * 21;
+
+    function onScroll(y) {
+      header.classList.toggle("scrolled", y > 36);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(Math.max(y / max, 0), 1) : 0;
+      circle.style.strokeDashoffset = circ * (1 - p);
+      backBtn.classList.toggle("visible", y > 320);
+    }
+
+    if (lenis && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+      gsap.registerPlugin(ScrollTrigger);
+      lenis.on("scroll", e => { ScrollTrigger.update(); onScroll(e.scroll); });
+      gsap.ticker.add(t => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      window.addEventListener("scroll", () => onScroll(window.scrollY));
+    }
+
+    backBtn.addEventListener("click", () => {
+      if (lenis) lenis.scrollTo(0, { duration: 1.1 });
+      else window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    function initMotion() {
+      if (typeof gsap === "undefined") return;
+      gsap.from(".hero-reveal", { y: 24, opacity: 0, duration: 0.8, stagger: 0.08, ease: "power3.out", clearProps: "all" });
+      if (typeof ScrollTrigger !== "undefined") {
+        document.querySelectorAll(".scroll-reveal").forEach(el => {
+          gsap.from(el, {
+            y: 22,
+            opacity: 0,
+            duration: 0.7,
+            ease: "power2.out",
+            clearProps: "all",
+            scrollTrigger: { trigger: el, start: "top 88%", once: true }
+          });
+        });
+        document.querySelectorAll("[data-parallax]").forEach(el => {
+          const sp = parseFloat(el.dataset.parallax) || 0.08;
+          gsap.to(el, {
+            y: () => sp * 260,
+            ease: "none",
+            scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: true }
+          });
+        });
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initCalculator();
+      renderPriceList();
+      renderVolleyball();
+      updateOrderUI();
+      bindInteractions();
+      initMotion();
+    });
+  
+    const WOZ_I18N = {
+      en: {
+        "Services":"Services","Price List":"Price List","Bronze s/d Nemesis":"Bronze to Nemesis",
+        "Rank Calculator":"Rank Calculator","Hitung biaya step-by-step":"Calculate step by step",
+        "Server Rules":"Server Rules","Aturan & penalti":"Rules & penalties","Pertanyaan umum":"Frequently asked questions",
+        "Calculator":"Calculator","Rules":"Rules","Roblox Rivals • Slot Joki Terbuka":"Roblox Rivals • Boosting Slots Open",
+        "Joki & Rank Boosting.":"Rank Boosting.",
+        "Push rank bersih dari Bronze hingga Nemesis bersama pilot terverifikasi. Pengerjaan 100% manual tanpa cheat/script, mendukung pembayaran":"Clean rank boosting from Bronze to Nemesis with verified players. 100% manual service without cheats or scripts. We accept",
+        "dan":"and","Lihat Price List":"View Price List","Hitung Harga Joki":"Calculate Boosting Price",
+        "Lokal & PayPal":"Local & PayPal","Aman & Anti Toxic":"Safe & Non-Toxic","Per Step Rank":"Per Rank Step",
+        "Daftar Harga Joki Rivals":"Rivals Boosting Price List","Contoh: dari Bronze 1 ke Bronze 2 dikenakan biaya seharga":"Example: Bronze 1 to Bronze 2 costs",
+        "Rank boosting, VIP matches, and special promotions.":"Rank boosting, VIP matches, and special promotions.",
+        "Pilih rank awal dan target untuk menghitung total biaya joki secara otomatis sesuai tier.":"Choose your starting and target ranks to automatically calculate the boosting price.",
+        "Rank Awal":"Starting Rank","Rank Target":"Target Rank","Rincian Step (":"Step Breakdown (","step)":"steps)",
+        "Total Biaya Estimasi":"Estimated Total","Masukkan ke Order":"Add to Order","Respect everyone.":"Respect everyone.",
+        "No toxicity, hate speech, racism / harassment. Keep conversation friendly & mature.":"No toxicity, hate speech, racism, or harassment. Keep the conversation friendly and mature.",
+        "No spam.":"No spam.","No spam nor flooding, excessive emojis, or repeated messages. Avoid unnecessary mentions and capslock abuse.":"No spam, flooding, excessive emojis, or repeated messages. Avoid unnecessary mentions and excessive caps.",
+        "Keep it clean.":"Keep it clean.","No NSFW / 18+ content. No inappropriate username or profile picture.":"No NSFW or 18+ content. No inappropriate usernames or profile pictures.",
+        "Penalties Progression":"Penalty Progression","Berlaku bagi setiap pelanggaran aturan server":"Applies to every server rule violation",
+        "Pertanyaan Umum":"Frequently Asked Questions","Apakah akun Roblox saya aman?":"Is my Roblox account safe?",
+        "Ya, 100% aman. Semua pengerjaan joki Roblox Rivals dilakukan secara manual tanpa exploit, script, atau program ilegal. Data akun hanya digunakan selama proses pengerjaan.":"Yes. All Roblox Rivals boosting is done manually without exploits, scripts, or illegal programs. Account details are only used during the service.",
+        "Berapa lama waktu pengerjaannya?":"How long does the service take?",
+        "Waktu pengerjaan bergantung pada jumlah step rank dan antrean aktif. Untuk 1–2 rank-up di tier Bronze–Diamond biasanya selesai di hari yang sama, sedangkan Onyx hingga Nemesis menyesuaikan kondisi match.":"Completion time depends on the number of rank steps and the current queue. One or two Bronze–Diamond rank-ups are usually completed the same day; higher ranks depend on match conditions.",
+        "Sistem pembayaran IDR & PayPal bagaimana?":"Which payment methods are available?",
+        "Untuk pembayaran lokal tersedia":"Local payments are available through","dalam mata uang IDR. Untuk pembeli internasional tersedia":"in IDR. International customers can use",
+        "dengan harga USD sesuai toggle di bagian atas halaman.":"with USD prices selected using the currency switch above.",
+        "Bisa request jam main atau joki bareng?":"Can I request a playing time or play together?",
+        "Tentu. Silakan tulis preferensi jam main Anda di kolom":"Yes. Please write your preferred playing time in the",
+        "pada Order Drawer sebelum mengirim format order ke admin.":"field in the Order Drawer before sending your order to the admin.",
+        "Catatan Tambahan":"Additional Notes","Respect the server. Respect the members. Respect the vibe.":"Respect the server. Respect the members. Respect the vibe.",
+        "Order Drawer":"Order Drawer","0 item dipilih":"0 items selected","Clear":"Clear","Username Roblox":"Roblox Username",
+        "Metode Pembayaran":"Payment Method","Total Estimasi":"Estimated Total","Salin Format Order":"Copy Order Format",
+        "Order via Discord / WhatsApp":"Order via Discord","Format order berhasil disalin!":"Order format copied!",
+        "Tambah ke Order":"Add to Order","Ditambahkan ✓":"Added ✓","Belum ada paket boosting dipilih.":"No boosting packages selected yet.",
+        "IDR / Step":"IDR / Step","USD / PayPal":"USD / PayPal","Mabar VIP — Per Live":"VIP Match — Per Live",
+        "Each rank-up step (e.g. B1 → B2).":"Each rank-up step (e.g. B1 → B2).","Rank-up service.":"Rank-up service.",
+        "Special rank push.":"Special rank push.","DM for a quote if serious.":"DM us for a quote if you're serious.",
+        "Per match.":"Per match.","Fast-track service.":"Fast-track service.","Special promotion.":"Special promotion.",
+        "QUOTE":"QUOTE","DM Us":"DM Us","Daftar Harga Joki Rivals":"Rivals Boosting Price List"
+      },
+      zh: {
+        "Services":"服务项目","Price List":"价格表","Bronze s/d Nemesis":"Bronze 至 Nemesis",
+        "Rank Calculator":"段位计算器","Hitung biaya step-by-step":"逐步计算价格",
+        "Server Rules":"服务器规则","Aturan & penalti":"规则与处罚","Pertanyaan umum":"常见问题",
+        "Calculator":"计算器","Rules":"规则","Roblox Rivals • Slot Joki Terbuka":"Roblox Rivals • 代练名额开放",
+        "Joki & Rank Boosting.":"段位代练服务。",
+        "Push rank bersih dari Bronze hingga Nemesis bersama pilot terverifikasi. Pengerjaan 100% manual tanpa cheat/script, mendukung pembayaran":"由经过验证的玩家提供 Bronze 至 Nemesis 段位提升。全程手动操作，不使用作弊或脚本。支持",
+        "dan":"以及","Lihat Price List":"查看价格表","Hitung Harga Joki":"计算代练价格",
+        "Lokal & PayPal":"本地支付与 PayPal","Aman & Anti Toxic":"安全且无恶意行为","Per Step Rank":"每提升一级",
+        "Daftar Harga Joki Rivals":"Rivals 代练价格表","Contoh: dari Bronze 1 ke Bronze 2 dikenakan biaya seharga":"例如：Bronze 1 升至 Bronze 2 的价格为",
+        "Rank boosting, VIP matches, and special promotions.":"段位代练、VIP 组队比赛及特别优惠。",
+        "Pilih rank awal dan target untuk menghitung total biaya joki secara otomatis sesuai tier.":"选择起始段位和目标段位，系统将自动计算代练总价。",
+        "Rank Awal":"起始段位","Rank Target":"目标段位","Rincian Step (":"升级明细（","step)":"级）",
+        "Total Biaya Estimasi":"预估总价","Masukkan ke Order":"加入订单","Respect everyone.":"尊重每一位成员。",
+        "No toxicity, hate speech, racism / harassment. Keep conversation friendly & mature.":"禁止恶意言论、仇恨言论、种族歧视及骚扰。请保持友善和成熟的交流。",
+        "No spam.":"禁止刷屏。","No spam nor flooding, excessive emojis, or repeated messages. Avoid unnecessary mentions and capslock abuse.":"禁止刷屏、过度使用表情或重复发送消息。避免不必要的提醒和滥用大写字母。",
+        "Keep it clean.":"保持内容健康。","No NSFW / 18+ content. No inappropriate username or profile picture.":"禁止成人或 18+ 内容。请勿使用不当的用户名或头像。",
+        "Penalties Progression":"处罚流程","Berlaku bagi setiap pelanggaran aturan server":"每次违反服务器规则都将适用",
+        "Pertanyaan Umum":"常见问题","Apakah akun Roblox saya aman?":"我的 Roblox 账号安全吗？",
+        "Ya, 100% aman. Semua pengerjaan joki Roblox Rivals dilakukan secara manual tanpa exploit, script, atau program ilegal. Data akun hanya digunakan selama proses pengerjaan.":"是的。所有 Roblox Rivals 代练均为手动操作，不使用漏洞、脚本或非法程序。账号资料仅在服务期间使用。",
+        "Berapa lama waktu pengerjaannya?":"服务需要多长时间？",
+        "Waktu pengerjaan bergantung pada jumlah step rank dan antrean aktif. Untuk 1–2 rank-up di tier Bronze–Diamond biasanya selesai di hari yang sama, sedangkan Onyx hingga Nemesis menyesuaikan kondisi match.":"完成时间取决于升级次数和当前排队情况。Bronze 至 Diamond 的 1–2 次升级通常当天完成；更高段位则视比赛情况而定。",
+        "Sistem pembayaran IDR & PayPal bagaimana?":"有哪些付款方式？","Untuk pembayaran lokal tersedia":"本地付款支持",
+        "dalam mata uang IDR. Untuk pembeli internasional tersedia":"，使用印尼盾。国际客户可使用",
+        "dengan harga USD sesuai toggle di bagian atas halaman.":"，价格以页面顶部选择的美元显示。",
+        "Bisa request jam main atau joki bareng?":"可以指定游戏时间或一起玩吗？",
+        "Tentu. Silakan tulis preferensi jam main Anda di kolom":"可以。请在订单抽屉的",
+        "pada Order Drawer sebelum mengirim format order ke admin.":"栏填写您希望的游戏时间，然后将订单发送给管理员。",
+        "Catatan Tambahan":"备注","Respect the server. Respect the members. Respect the vibe.":"尊重服务器，尊重成员，保持良好氛围。",
+        "Order Drawer":"订单面板","0 item dipilih":"已选择 0 项","Clear":"清空","Username Roblox":"Roblox 用户名",
+        "Metode Pembayaran":"付款方式","Total Estimasi":"预估总价","Salin Format Order":"复制订单格式",
+        "Order via Discord / WhatsApp":"通过 Discord 下单","Format order berhasil disalin!":"订单格式已复制！",
+        "Tambah ke Order":"加入订单","Ditambahkan ✓":"已添加 ✓","Belum ada paket boosting dipilih.":"尚未选择任何代练套餐。",
+        "IDR / Step":"印尼盾 / 每级","USD / PayPal":"美元 / PayPal","Per match.":"每场比赛",
+        "Fast-track service.":"快速通道服务","Special promotion.":"特别优惠","QUOTE":"报价","DM Us":"私信咨询",
+        "Each rank-up step (e.g. B1 → B2).":"每提升一级（例如 B1 → B2）。","Rank-up service.":"段位提升服务。",
+        "Special rank push.":"特别段位提升服务。","DM for a quote if serious.":"有意者请私信询价。"
+      }
+    };
+
+
+    // Complete translations for text fragments and dynamically generated UI.
+    // Product names, Roblox rank names, payment brand names and currency codes remain unchanged.
+    const WOZ_I18N_EXTRA = {
+      en: {
+        "Bronze s/d Nemesis":"Bronze to Nemesis",
+        "Hitung biaya step-by-step":"Calculate step by step",
+        "Hitung Harga Joki":"Calculate Boosting Price",
+        "Push rank bersih dari Bronze hingga Nemesis bersama pilot terverifikasi. Pengerjaan 100% manual tanpa cheat/script, mendukung pembayaran":"Clean rank boosting from Bronze to Nemesis with verified players. The service is 100% manual, with no cheats or scripts. We accept payments in",
+        "dan":"and",
+        "USD (PayPal)":"USD (PayPal)",
+        "Lokal & PayPal":"Local & PayPal",
+        "Aman & Anti Toxic":"Safe & Non-Toxic",
+        "Per Step Rank":"Per Rank Step",
+        "Daftar Harga Joki Rivals":"Rivals Boosting Price List",
+        "Contoh: dari Bronze 1 ke Bronze 2 dikenakan biaya seharga":"Example: Bronze 1 to Bronze 2 costs",
+        "Pilih rank awal dan target untuk menghitung total biaya joki secara otomatis sesuai tier.":"Choose your starting and target ranks to automatically calculate the boosting price based on the tier.",
+        "Rank Awal":"Starting Rank",
+        "Rank Target":"Target Rank",
+        "Rincian Step (":"Step Breakdown (",
+        "step)":"steps)",
+        "Total Biaya Estimasi":"Estimated Total",
+        "Masukkan ke Order":"Add to Order",
+        "Berlaku bagi setiap pelanggaran aturan server":"Applies to every server rule violation",
+        "Pertanyaan Umum":"Frequently Asked Questions",
+        "Apakah akun Roblox saya aman?":"Is my Roblox account safe?",
+        "Ya, 100% aman. Semua pengerjaan joki Roblox Rivals dilakukan secara manual tanpa exploit, script, atau program ilegal. Data akun hanya digunakan selama proses pengerjaan.":"Yes. All Roblox Rivals boosting is performed manually without exploits, scripts, or illegal programs. Account details are only used while the service is being completed.",
+        "Berapa lama waktu pengerjaannya?":"How long does the service take?",
+        "Waktu pengerjaan bergantung pada jumlah step rank dan antrean aktif. Untuk 1–2 rank-up di tier Bronze–Diamond biasanya selesai di hari yang sama, sedangkan Onyx hingga Nemesis menyesuaikan kondisi match.":"Completion time depends on the number of rank-up steps and the current queue. One or two rank-ups in Bronze–Diamond are usually completed the same day. Onyx to Nemesis services depend on match conditions.",
+        "Sistem pembayaran IDR & PayPal bagaimana?":"Which payment methods are available?",
+        "Untuk pembayaran lokal tersedia":"Local payments are available through",
+        "QRIS, DANA, dan SeaBank":"QRIS, DANA, and SeaBank",
+        "dalam mata uang IDR. Untuk pembeli internasional tersedia":"in IDR. International customers can use",
+        "dengan harga USD sesuai toggle di bagian atas halaman.":"with USD prices selected using the currency switch at the top of the page.",
+        "Bisa request jam main atau joki bareng?":"Can I request a playing time or play together?",
+        "Tentu. Silakan tulis preferensi jam main Anda di kolom":"Yes. Please write your preferred playing time in the",
+        "pada Order Drawer sebelum mengirim format order ke admin.":"field in the Order Drawer before sending your order to the admin.",
+        "0 item dipilih":"0 items selected",
+        "Username Roblox":"Roblox Username",
+        "Metode Pembayaran":"Payment Method",
+        "Total Estimasi":"Estimated Total",
+        "Salin Format Order":"Copy Order Format",
+        "Order via Discord / WhatsApp":"Order via Discord / WhatsApp",
+        "Format order berhasil disalin!":"Order format copied!",
+        "Belum ada paket boosting dipilih.":"No boosting packages selected yet.",
+        "IDR / Step":"IDR / Step",
+        "USD / PayPal":"USD / PayPal",
+        "Mabar VIP — Per Live":"VIP Match — Per Live",
+        "Ditambahkan ✓":"Added ✓",
+        "ditambahkan ke order":"added to the order",
+        "Tambahkan paket terlebih dahulu.":"Please add a package first.",
+        "Gagal menyalin teks.":"Failed to copy the text.",
+        "Example: Bronze 1 to Bronze 2, you will be charged":"Example: Bronze 1 to Bronze 2 costs",
+        "CNY (USD × 7.25)":"CNY (USD × 7.25)",
+        "Hapus item":"Remove item",
+        "Pembayaran":"Payment",
+        "Order:":"Order:",
+        "Catatan:":"Notes:",
+        "Username Roblox:":"Roblox Username:",
+        "Total:":"Total:",
+        "Format Order Rivals Roblox":"Roblox Rivals Order Form"
+      },
+      zh: {
+        "Store":"商店",
+        "Order":"订单",
+        "FAQ":"常见问题",
+        "Services & Price List":"服务与价格表",
+        "Manual Play":"全程手动操作",
+        "Max Tier Push":"最高段位冲分",
+        "Active:":"当前货币：",
+        "Per Rank-Up Step":"每次段位提升",
+        "“RESPECT THE SERVER. RESPECT THE MEMBERS. RESPECT THE VIBE.”":"“尊重服务器，尊重成员，保持良好氛围。”",
+        "Warning":"警告",
+        "Mute":"禁言",
+        "Kick":"踢出服务器",
+        "Permanently Ban":"永久封禁",
+        "Obsidian":"曜石黑",
+        "Sand":"沙色",
+        "Forest":"森林绿",
+        "Slate":"石板灰",
+        "Bronze s/d Nemesis":"Bronze 至 Nemesis",
+        "Hitung biaya step-by-step":"逐步计算价格",
+        "Hitung Harga Joki":"计算代练价格",
+        "Push rank bersih dari Bronze hingga Nemesis bersama pilot terverifikasi. Pengerjaan 100% manual tanpa cheat/script, mendukung pembayaran":"由经过认证的玩家提供 Bronze 至 Nemesis 段位提升服务。全程手动操作，不使用作弊或脚本。支持以下付款方式：",
+        "dan":"以及",
+        "USD (PayPal)":"美元（PayPal）",
+        "Lokal & PayPal":"本地支付与 PayPal",
+        "Aman & Anti Toxic":"安全且无恶意行为",
+        "Per Step Rank":"每提升一级",
+        "Daftar Harga Joki Rivals":"Rivals 代练价格表",
+        "Contoh: dari Bronze 1 ke Bronze 2 dikenakan biaya seharga":"例如：Bronze 1 升至 Bronze 2 的费用为",
+        "Pilih rank awal dan target untuk menghitung total biaya joki secara otomatis sesuai tier.":"选择起始段位和目标段位，系统将根据段位自动计算代练总价。",
+        "Rank Awal":"起始段位",
+        "Rank Target":"目标段位",
+        "Rincian Step (":"升级明细（",
+        "step)":"级）",
+        "Total Biaya Estimasi":"预估总价",
+        "Masukkan ke Order":"加入订单",
+        "Berlaku bagi setiap pelanggaran aturan server":"每次违反服务器规则都将适用",
+        "Pertanyaan Umum":"常见问题",
+        "Apakah akun Roblox saya aman?":"我的 Roblox 账号安全吗？",
+        "Ya, 100% aman. Semua pengerjaan joki Roblox Rivals dilakukan secara manual tanpa exploit, script, atau program ilegal. Data akun hanya digunakan selama proses pengerjaan.":"是的。所有 Roblox Rivals 代练服务均由人工完成，不使用漏洞、脚本或非法程序。账号资料仅在服务期间使用。",
+        "Berapa lama waktu pengerjaannya?":"服务需要多长时间？",
+        "Waktu pengerjaan bergantung pada jumlah step rank dan antrean aktif. Untuk 1–2 rank-up di tier Bronze–Diamond biasanya selesai di hari yang sama, sedangkan Onyx hingga Nemesis menyesuaikan kondisi match.":"完成时间取决于升级次数和当前排队情况。Bronze 至 Diamond 段位的 1 至 2 次升级通常当天完成；Onyx 至 Nemesis 段位则视比赛情况而定。",
+        "Sistem pembayaran IDR & PayPal bagaimana?":"支持哪些付款方式？",
+        "Untuk pembayaran lokal tersedia":"本地付款支持",
+        "QRIS, DANA, dan SeaBank":"QRIS、DANA 和 SeaBank",
+        "dalam mata uang IDR. Untuk pembeli internasional tersedia":"，以印尼盾结算。国际客户可使用",
+        "dengan harga USD sesuai toggle di bagian atas halaman.":"，价格以页面顶部选择的美元显示。",
+        "Bisa request jam main atau joki bareng?":"可以指定游戏时间或一起组队吗？",
+        "Tentu. Silakan tulis preferensi jam main Anda di kolom":"可以。请在订单面板的",
+        "pada Order Drawer sebelum mengirim format order ke admin.":"栏填写您希望的游戏时间，然后将订单发送给管理员。",
+        "0 item dipilih":"已选择 0 项",
+        "Username Roblox":"Roblox 用户名",
+        "Metode Pembayaran":"付款方式",
+        "Total Estimasi":"预估总价",
+        "Salin Format Order":"复制订单格式",
+        "Order via Discord / WhatsApp":"通过 Discord / WhatsApp 下单",
+        "Format order berhasil disalin!":"订单格式已复制！",
+        "Belum ada paket boosting dipilih.":"尚未选择任何代练套餐。",
+        "IDR / Step":"印尼盾 / 每级",
+        "USD / PayPal":"美元 / PayPal",
+        "Mabar VIP — Per Live":"VIP 组队比赛 — 每场直播",
+        "Ditambahkan ✓":"已添加 ✓",
+        "ditambahkan ke order":"已加入订单",
+        "Tambahkan paket terlebih dahulu.":"请先添加一个套餐。",
+        "Gagal menyalin teks.":"复制文本失败。",
+        "Example: Bronze 1 to Bronze 2, you will be charged":"例如：Bronze 1 升至 Bronze 2 的费用为",
+        "CNY (USD × 7.25)":"人民币（美元 × 7.25）",
+        "Hapus item":"删除项目",
+        "Pembayaran":"付款方式",
+        "Order:":"订单：",
+        "Catatan:":"备注：",
+        "Username Roblox:":"Roblox 用户名：",
+        "Total:":"总计：",
+        "Format Order Rivals Roblox":"Roblox Rivals 订单格式"
+      }
+    };
+    Object.keys(WOZ_I18N_EXTRA).forEach(language => Object.assign(WOZ_I18N[language], WOZ_I18N_EXTRA[language]));
+
+    function wozTranslateValue(value) {
+      const lang = currentLanguage;
+      if (lang === "id") return value;
+      const dict = WOZ_I18N[lang] || {};
+      const key = value.replace(/\s+/g, " ").trim();
+      return dict[key] || value;
+    }
+    function translateWoZPage(root = document.body) {
+      if (!root) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(node => {
+        const original = node.__wozOriginal || node.nodeValue;
+        if (!node.__wozOriginal) node.__wozOriginal = original;
+        const translated = wozTranslateValue(original);
+        if (node.nodeValue !== translated) node.nodeValue = translated;
+      });
+      root.querySelectorAll?.("[placeholder],[title],[aria-label]").forEach(el => {
+        ["placeholder","title","aria-label"].forEach(attr => {
+          const original = el.getAttribute("data-woz-" + attr) || el.getAttribute(attr);
+          if (!el.hasAttribute("data-woz-" + attr)) el.setAttribute("data-woz-" + attr, original);
+          el.setAttribute(attr, wozTranslateValue(el.getAttribute("data-woz-" + attr)));
+        });
+      });
+    }
+    function setWoZLanguage(lang) {
+      currentLanguage = lang;
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+      document.querySelectorAll("#language-select option").forEach(o => o.selected = o.value === lang);
+      translateWoZPage();
+      renderPriceList();
+      renderVolleyball();
+      if (calcStart && calcStart.options.length) updateCalculator();
+      updateOrderUI();
+      translateWoZPage();
+      localStorage.setItem("woz-language", lang);
+    }
+    const languageSelect = document.getElementById("language-select");
+    if (languageSelect) {
+      languageSelect.addEventListener("change", e => setWoZLanguage(e.target.value));
+      const savedLanguage = localStorage.getItem("woz-language") || "id";
+      setWoZLanguage(savedLanguage);
+      const languageObserver = new MutationObserver(records => {
+        records.forEach(record => record.addedNodes.forEach(node => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            const original = node.__wozOriginal || node.nodeValue;
+            if (!node.__wozOriginal) node.__wozOriginal = original;
+            node.nodeValue = wozTranslateValue(original);
+          } else if (node.nodeType === Node.ELEMENT_NODE) translateWoZPage(node);
+        }));
+      });
+      languageObserver.observe(document.body, {childList:true,subtree:true});
+    }
+
+</script>
+</body>
+</html>
